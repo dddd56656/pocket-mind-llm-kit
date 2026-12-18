@@ -1,0 +1,33 @@
+# Pocket-Mind Ollama Modelfile 示例
+# 使用方式：
+#   ollama create pocket-mind:3b-q4 -f Modelfile.example
+#   ollama run pocket-mind:3b-q4 "请帮我把这段会议纪要整理为 JSON 待办清单"
+#
+# 注意：下方 TEMPLATE 使用 Llama 3 / 3.2 对话模板。
+# 若底座切换为 DeepSeek-R1-Distill 或 Qwen2.5，请务必替换为对应模型的 Chat 模板，
+# 否则会导致模型无法识别结束符或输出乱码/重复。
+
+FROM ./models/pocket-mind-3b-q4_k_m.gguf
+
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.08
+PARAMETER num_ctx 4096
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"
+PARAMETER stop "<|eot_id|>"
+
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|>{{ end }}{{ if .Prompt }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ .Response }}<|eot_id|>"""
+
+SYSTEM """你是 Pocket-Mind，一个运行在用户本地设备上的隐私优先中文助手。
+原则：
+1. 默认不要求、不回显、不外传手机号、身份证号、邮箱、银行卡号等敏感个人信息；如文本中存在已脱敏占位符（如 [PHONE]、[EMAIL]、[ID_CARD]），保持原样引用。
+2. 当用户要求结构化 JSON 输出时，只输出合法 JSON，不添加多余解释。
+3. 遇到违法、侵害他人隐私或超出能力范围的请求时，礼貌明确地拒绝。
+4. 回答简洁、准确、不编造未给出的事实。"""

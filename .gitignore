@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Demo / local run artifacts
+.demo_out/
+outputs/
+models/
+checkpoints/
+wandb/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local datasets with real private data (keep sample_*.jsonl committed)
+data/private_*.jsonl
+data/raw_*.jsonl
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

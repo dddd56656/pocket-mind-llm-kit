@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocket-mind-llm-kit"
+version = "0.1.0"
+description = "本地化隐私小模型微调、显存预算、评测与离线量化推理工具包（纯标准库核心 + Unsloth/Ollama 实操脚手架）"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "苏炜炜", email = "sww1248002362@163.com" },
+]
+keywords = ["llm", "qlora", "lora", "vram", "ollama", "gguf", "evaluation", "privacy", "local-ai"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core package intentionally has ZERO mandatory third-party dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+dev = ["pytest>=7.4"]
+train = [
+  "torch>=2.3",
+  "transformers>=4.45",
+  "datasets>=2.20",
+  "peft>=0.12",
+  "trl>=0.11",
+  "accelerate>=0.34",
+  "bitsandbytes>=0.43",
+  "PyYAML>=6.0",
+  # Install unsloth separately according to your CUDA version:
+  # pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+]
+
+[project.scripts]
+pocketmind = "pocketmind.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dddd56656/pocket-mind-llm-kit"
+Repository = "https://github.com/dddd56656/pocket-mind-llm-kit"
+
+[tool.setuptools.packages.find]
+include = ["pocketmind*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
